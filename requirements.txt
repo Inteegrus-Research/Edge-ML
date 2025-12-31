@@ -9,3 +9,5 @@ seaborn
 torch
 onnxmltools
 onnxconverter-common
+onnxruntime
+onnxscript

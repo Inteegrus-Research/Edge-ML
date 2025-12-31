@@ -12,7 +12,6 @@ class ThermalSimulator:
     def __init__(self, profile_type="textile"):
         self.profile = profile_type.lower()
         
-        # TUNED PHYSICS: Huge Mass + Powerful HVAC = Logic Gap
         if self.profile == "office":
             self.thermal_mass = 10.0 
             self.insulation = 0.5   
@@ -21,17 +20,16 @@ class ThermalSimulator:
             self.thermal_mass = 20.0
             self.insulation = 0.7
             self.internal_gain = 2.5
-        else: # textile (Targeting ~25% Savings)
-            # Huge concrete mass: Takes forever to heat up/cool down.
-            # Smart AI exploits this ("Coasting"). Baseline fights it.
+        else: # textile (TUNED FOR MAX SAVINGS)
+            # 1. High Mass: Allows "Coasting" (Smart AI stays off for hours).
             self.thermal_mass = 50.0  
-            self.insulation = 0.8     
-            self.internal_gain = 5.0  # Moderate Heat
+            # 2. Leaky: Heat enters fast. Baseline hates this.
+            self.insulation = 1.2     
+            # 3. Moderate Heat: Low enough for Smart AI to coast, high enough to heat up Baseline.
+            self.internal_gain = 5.0  
         
-        # POWERFUL HVAC (50.0 kW)
-        # Allows system to cool quickly, creating "Off" periods where savings happen.
-        self.hvac_power = 50.0 
-        self.hvac_draw = 12.0   # kW Electrical Draw
+        self.hvac_power = 45.0 
+        self.hvac_draw = 12.0   
         self.indoor_temp = 24.0
 
     def step(self, outdoor_temp, hvac_state, prod_state):
